@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roshini Sundru — Electronics &amp; Communication Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0f0c;
+    --panel: #121e18;
+    --copper: #c6784b;
+    --gold: #d9b173;
+    --ink: #eaefe9;
+    --ink-dim: #92a79b;
+    --line: rgba(198,120,75,0.35);
+    --line-soft: rgba(146,167,155,0.18);
+    --radius: 3px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif; font-weight:300; line-height:1.6;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(198,120,75,0.05), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(217,177,115,0.04), transparent 40%);
+  }
+  a{color:inherit;}
+  ::selection{background:var(--copper); color:#0a0f0c;}
+
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:linear-gradient(180deg, rgba(10,15,12,0.94), rgba(10,15,12,0));
+    backdrop-filter:blur(4px);
+  }
+  .logo{font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.12em; color:var(--gold); display:flex; align-items:center; gap:8px;}
+  .logo::before{content:"◆"; color:var(--copper); font-size:10px;}
+  .navlinks{display:flex; gap:22px; font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.08em; flex-wrap:wrap; justify-content:flex-end;}
+  .navlinks a{color:var(--ink-dim); text-decoration:none; text-transform:uppercase; transition:color .25s;}
+  .navlinks a:hover{color:var(--gold);}
+
+  .spine{position:absolute; left:5vw; top:0; bottom:0; width:1px; display:none;}
+  @media(min-width:1000px){ .spine{display:block;} }
+  .spine svg{position:sticky; top:0; height:100vh; width:40px; left:-20px;}
+  .pulse{fill:var(--gold); filter:drop-shadow(0 0 6px var(--gold));}
+
+  section{padding:110px 6vw 90px; position:relative; max-width:1100px;}
+  @media(min-width:1000px){ section{margin-left:6vw;} }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--copper); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:24px; height:1px; background:var(--copper); display:inline-block;}
+  h1,h2,h3{font-family:'IBM Plex Mono', monospace; font-weight:600; letter-spacing:-0.01em;}
+
+  .hero{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:110px;}
+  .hero h1{font-size:clamp(36px, 5.6vw, 70px); line-height:1.06; margin-bottom:20px;}
+  .hero h1 span{color:var(--gold);}
+  .hero p.role{font-family:'IBM Plex Mono', monospace; font-size:14.5px; color:var(--ink-dim); letter-spacing:0.02em; max-width:600px; margin-bottom:30px;}
+  .tag-row{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:30px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em;
+    border:1px solid var(--line); padding:7px 14px; border-radius:var(--radius);
+    color:var(--ink-dim); text-transform:uppercase;
+  }
+  .strengths{display:flex; gap:10px; flex-wrap:wrap;}
+  .strengths span{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-dim); position:relative; padding-left:14px;}
+  .strengths span::before{content:"›"; position:absolute; left:0; color:var(--copper);}
+
+  .schematic-decor{position:absolute; right:2vw; top:16%; width:min(34vw, 380px); opacity:0.45; pointer-events:none;}
+  @media(max-width:999px){ .schematic-decor{display:none;} }
+
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:40px;}
+  .sec-head h2{font-size:clamp(22px,2.6vw,32px);}
+  .sec-num{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--copper);}
+
+  .about-grid{display:grid; grid-template-columns: 1.3fr 1fr; gap:50px;}
+  @media(max-width:820px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--ink-dim); font-size:15.5px; margin-bottom:16px; max-width:62ch;}
+  .spec-panel{background:var(--panel); border:1px solid var(--line-soft); border-radius:6px; padding:24px 26px; height:fit-content;}
+  .spec-row{display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line-soft); font-family:'IBM Plex Mono', monospace; font-size:12px;}
+  .spec-row:last-child{border-bottom:none;}
+  .spec-row .k{color:var(--ink-dim); letter-spacing:0.03em;}
+  .spec-row .v{color:var(--ink); text-align:right;}
+
+  .edu-list{display:flex; flex-direction:column; gap:18px;}
+  .edu-card{background:var(--panel); border:1px solid var(--line-soft); border-radius:6px; padding:26px 30px; position:relative; overflow:hidden;}
+  .edu-card::before{content:""; position:absolute; top:0; left:0; height:3px; width:100%; background:linear-gradient(90deg, var(--copper), var(--gold), transparent);}
+  .edu-card h3{font-size:17px; margin-bottom:5px;}
+  .edu-card .prog{color:var(--gold); font-family:'IBM Plex Mono',monospace; font-size:12.5px; margin-bottom:10px;}
+  .edu-card .yr{color:var(--ink-dim); font-size:12px; font-family:'IBM Plex Mono',monospace;}
+
+  .skills-groups{display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px;}
+  .skill-node{border:1px solid var(--line-soft); border-radius:6px; padding:24px; background:var(--panel); position:relative;}
+  .skill-node .pin{position:absolute; top:-1px; left:20px; width:26px; height:3px; background:var(--copper);}
+  .skill-node h3{font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:14px;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink); background:rgba(198,120,75,0.08); border:1px solid var(--line); padding:5px 11px; border-radius:2px;}
+
+  .card{background:var(--panel); border:1px solid var(--line-soft); border-radius:6px; padding:30px 32px; margin-bottom:20px; position:relative;}
+  .card::before{content:""; position:absolute; top:26px; left:0; width:3px; height:calc(100% - 52px); background:linear-gradient(180deg,var(--copper),var(--gold));}
+  .card h3{font-size:18px; margin-bottom:6px; padding-left:18px;}
+  .card .meta{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold); margin-bottom:14px; padding-left:18px;}
+  .card ul{padding-left:36px; color:var(--ink-dim); font-size:14.5px; display:flex; flex-direction:column; gap:6px;}
+  .card ul li::marker{color:var(--copper);}
+  .card p.desc{padding-left:18px; color:var(--ink-dim); font-size:14.5px;}
+
+  .cert-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px;}
+  .cert-node{border:1px solid var(--line-soft); border-radius:6px; padding:20px 22px; background:var(--panel); display:flex; align-items:center; gap:14px;}
+  .cert-node .badge{width:34px; height:34px; border-radius:50%; border:1.5px solid var(--copper); display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:13px; flex-shrink:0;}
+  .cert-node span.label{font-size:13.5px; color:var(--ink);}
+
+  .contact-wrap{display:flex; flex-direction:column; gap:26px; align-items:flex-start;}
+  .contact-wrap p{color:var(--ink-dim); max-width:52ch; font-size:15.5px;}
+  .contact-links{display:flex; flex-wrap:wrap; gap:14px;}
+  .clink{display:flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:12.5px; border:1px solid var(--line); padding:12px 18px; border-radius:var(--radius); text-decoration:none; color:var(--ink); transition:border-color .25s, background .25s;}
+  .clink:hover{border-color:var(--gold); background:rgba(217,177,115,0.06);}
+  .clink .dot{width:6px; height:6px; border-radius:50%; background:var(--copper);}
+
+  footer{padding:36px 6vw 56px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-dim); display:flex; justify-content:space-between; border-top:1px solid var(--line-soft); max-width:1100px;}
+  @media(min-width:1000px){ footer{margin-left:6vw;} }
+  @media(max-width:600px){ footer{flex-direction:column; gap:10px;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">RS.SIGNAL</div>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#publications">Publications</a>
+    <a href="#internship">Internship</a>
+    <a href="#certifications">Certs</a>
+    <a href="#activities">Activities</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="spine" aria-hidden="true">
+  <svg viewBox="0 0 40 1000" preserveAspectRatio="none">
+    <line x1="20" y1="0" x2="20" y2="1000" stroke="var(--line-soft)" stroke-width="1"/>
+    <path d="M20,0 L20,1000" stroke="var(--copper)" stroke-width="1.5" fill="none" stroke-dasharray="4 6" opacity="0.7"/>
+    <circle class="pulse" r="4" cx="20" cy="0">
+      <animate attributeName="cy" values="0;1000" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.9;1" dur="7s" repeatCount="indefinite"/>
+    </circle>
+  </svg>
+</div>
+
+<section class="hero" id="home">
+  <div class="eyebrow">Signal Path // Init</div>
+  <h1>Roshini Sundru<br><span>Electronics &amp; Communication Engineering</span></h1>
+  <p class="role">Motivated ECE undergraduate with a foundation in Digital Electronics, VLSI Design, HDL programming, and semiconductor fundamentals — focused on Design Verification, VLSI, and semiconductor technologies.</p>
+  <div class="tag-row">
+    <span class="chip">B.Tech · ECE</span>
+    <span class="chip">Class of 2027</span>
+    <span class="chip">GMRIT, Rajam</span>
+    <span class="chip">VLSI &amp; Design Verification</span>
+  </div>
+  <div class="strengths">
+    <span>Quick Learner</span><span>Strong Communication</span><span>Leadership &amp; Teamwork</span><span>Problem-Solving</span><span>Adaptability</span>
+  </div>
+  <svg class="schematic-decor" viewBox="0 0 300 300" fill="none">
+    <circle cx="150" cy="150" r="60" stroke="var(--copper)" stroke-width="1"/>
+    <line x1="150" y1="0" x2="150" y2="90" stroke="var(--line-soft)" stroke-width="1"/>
+    <line x1="150" y1="210" x2="150" y2="300" stroke="var(--line-soft)" stroke-width="1"/>
+    <line x1="0" y1="150" x2="90" y2="150" stroke="var(--line-soft)" stroke-width="1"/>
+    <line x1="210" y1="150" x2="300" y2="150" stroke="var(--line-soft)" stroke-width="1"/>
+    <circle cx="150" cy="150" r="6" fill="var(--gold)"/>
+    <rect x="120" y="120" width="60" height="60" stroke="var(--line-soft)" stroke-width="1"/>
+  </svg>
+</section>
+
+<section id="about">
+  <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+  <div class="about-grid">
+    <div>
+      <p>Roshini is a motivated and detail-oriented Electronics and Communication Engineering student with a strong foundation in Digital Electronics, VLSI Design, HDL Programming, semiconductor fundamentals, and hardware design concepts.</p>
+      <p>She is passionate about Design Verification, VLSI, and semiconductor technologies, and is seeking opportunities to contribute technical expertise, analytical thinking, and teamwork skills to innovative engineering projects — while continuously building her professional knowledge.</p>
+    </div>
+    <div class="spec-panel">
+      <div class="spec-row"><span class="k">DEGREE</span><span class="v">B.Tech, ECE</span></div>
+      <div class="spec-row"><span class="k">INSTITUTION</span><span class="v">GMRIT, Rajam</span></div>
+      <div class="spec-row"><span class="k">DURATION</span><span class="v">2023 – 2027</span></div>
+      <div class="spec-row"><span class="k">FOCUS</span><span class="v">VLSI / Verification</span></div>
+      <div class="spec-row"><span class="k">LANGUAGES</span><span class="v">English, Telugu, Hindi</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Education</h2></div>
+  <div class="edu-list">
+    <div class="edu-card">
+      <h3>GMR Institute of Technology (GMRIT)</h3>
+      <div class="prog">Bachelor of Technology — Electronics and Communication Engineering</div>
+      <div class="yr">2023 – 2027 · Rajam, Andhra Pradesh</div>
+    </div>
+    <div class="edu-card">
+      <h3>RK Junior College</h3>
+      <div class="prog">Intermediate — Class XII</div>
+      <div class="yr">2021 – 2023 · Parvathipuram</div>
+    </div>
+    <div class="edu-card">
+      <h3>Lions English Medium School</h3>
+      <div class="prog">Secondary School Education — Class X</div>
+      <div class="yr">2019 – 2021</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Technical Skills</h2></div>
+  <div class="skills-groups">
+    <div class="skill-node"><div class="pin"></div><h3>Programming Languages</h3>
+      <div class="pill-row"><span class="pill">Python</span><span class="pill">Java (Basics)</span></div>
+    </div>
+    <div class="skill-node"><div class="pin"></div><h3>HDL Languages</h3>
+      <div class="pill-row"><span class="pill">Verilog</span><span class="pill">SystemVerilog</span></div>
+    </div>
+    <div class="skill-node"><div class="pin"></div><h3>Tools &amp; Concepts</h3>
+      <div class="pill-row"><span class="pill">MATLAB</span><span class="pill">Digital Electronics</span><span class="pill">VLSI Fundamentals</span><span class="pill">Semiconductor Basics</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Projects</h2></div>
+  <div class="card">
+    <h3>Smart Safety Automation System using CAN Communication and IoT</h3>
+    <ul>
+      <li>Developed a smart automotive safety and automation system using CAN communication.</li>
+      <li>Implemented real-time monitoring and communication between vehicle components.</li>
+      <li>Integrated sensors and IoT modules for automated alerts and remote monitoring.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Paper Publications</h2></div>
+  <div class="card">
+    <h3>Ternary Reversible Gates</h3>
+    <p class="desc">Published a paper on ternary reversible gates.</p>
+  </div>
+</section>
+
+<section id="internship">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Internship</h2></div>
+  <div class="card">
+    <h3>BSNL, Visakhapatnam</h3>
+    <ul>
+      <li>Gained practical exposure to VLSI and telecommunication technologies.</li>
+      <li>Learned communication systems, semiconductor concepts, and VLSI applications.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Certifications</h2></div>
+  <div class="cert-grid">
+    <div class="cert-node"><div class="badge">01</div><span class="label">MATLAB Certification</span></div>
+    <div class="cert-node"><div class="badge">02</div><span class="label">Generative AI Certification</span></div>
+    <div class="cert-node"><div class="badge">03</div><span class="label">Prompt Engineering Certification</span></div>
+    <div class="cert-node"><div class="badge">04</div><span class="label">Chip Engineering Certification — L&amp;T</span></div>
+  </div>
+</section>
+
+<section id="activities">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Extra-Curricular Activities</h2></div>
+  <div class="card">
+    <h3>NSS Volunteer</h3>
+    <p class="desc">Successfully completed NSS camp activities and participated in community service programs.</p>
+  </div>
+  <div class="card">
+    <h3>Women Empowerment Cell — Coordinator</h3>
+    <p class="desc">Organized and conducted Women's Day events and awareness programs; participated in technical and social service activities at the institute level.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Contact</h2></div>
+  <div class="contact-wrap">
+    <p>Open to connecting on VLSI, design verification, and semiconductor-focused projects, internships, or research opportunities.</p>
+    <div class="contact-links">
+      <a class="clink" href="mailto:roshinisrinivasrao07@gmail.com"><span class="dot"></span>roshinisrinivasrao07@gmail.com</a>
+      <a class="clink" href="tel:6301951811"><span class="dot"></span>+91 63019 51811</a>
+      <a class="clink" href="https://linkedin.com/in/roshini-sundru" target="_blank" rel="noopener"><span class="dot"></span>LinkedIn</a>
+      <a class="clink" href="https://github.com/roshinisrinivasrao766-glitch" target="_blank" rel="noopener"><span class="dot"></span>GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Roshini Sundru</span>
+  <span>GMRIT · ECE · VLSI &amp; Design Verification</span>
+</footer>
+
+</body>
+</html>
